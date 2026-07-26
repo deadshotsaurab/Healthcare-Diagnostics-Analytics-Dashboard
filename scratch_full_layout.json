@@ -1,0 +1,1202 @@
+[
+  {
+    "page_index": 1,
+    "name": "23ca8e6c06e8ea92126c",
+    "displayName": "Overview",
+    "visuals": [
+      {
+        "vis_index": 1,
+        "type": "cardVisual",
+        "title": "",
+        "projections": {
+          "Data": [
+            "Fact_Transactions.Total Revenue",
+            "Fact_Transactions.Total Profit",
+            "Fact_Transactions.Profit Margin %",
+            "Fact_Transactions.Total Tests",
+            "Fact_Transactions.On Time %",
+            "Fact_Transactions.Avg Rating",
+            "Fact_Transactions.Delayed Reports Count"
+          ]
+        },
+        "x": 0,
+        "y": 134.51158347265346,
+        "width": 1024.7336995462144,
+        "height": 110.054931932171
+      },
+      {
+        "vis_index": 2,
+        "type": "lineChart",
+        "title": "'Revenue by Month'",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Booking_Date.Variation.Date Hierarchy.Month"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Revenue"
+          ],
+          "Series": [
+            "Fact_Transactions.Channel"
+          ]
+        },
+        "x": 9.78266061619298,
+        "y": 266.57750179125867,
+        "width": 426.7685693814187,
+        "height": 420.65440649629807
+      },
+      {
+        "vis_index": 3,
+        "type": "columnChart",
+        "title": "'Revenue by cities'",
+        "projections": {
+          "Category": [
+            "Dim_Customers.State"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Revenue"
+          ],
+          "Series": [
+            "Dim_Customers.City"
+          ]
+        },
+        "x": 940.35825173155,
+        "y": 266.57750179125867,
+        "width": 331.38762837353715,
+        "height": 421.8772390733222
+      },
+      {
+        "vis_index": 4,
+        "type": "clusteredColumnChart",
+        "title": "'Revenue and Profit by Test_Name'",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Test_Name"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Revenue",
+            "Fact_Transactions.Total Profit"
+          ]
+        },
+        "x": 453.6708860759494,
+        "y": 267.8003343682828,
+        "width": 470.7905421542871,
+        "height": 420.65440649629807
+      },
+      {
+        "vis_index": 5,
+        "type": "textbox",
+        "title": "",
+        "projections": {},
+        "x": 108.83209935514688,
+        "y": 8.559828039168856,
+        "width": 655.4382612849296,
+        "height": 92.93527585383329
+      },
+      {
+        "vis_index": 6,
+        "type": "image",
+        "title": "",
+        "projections": {},
+        "x": 0,
+        "y": 6.114162885120612,
+        "width": 118.61475997133986,
+        "height": 96.60377358490567
+      },
+      {
+        "vis_index": 7,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Dim_Labs.Lab_ID"
+          ]
+        },
+        "x": 1110.331979937903,
+        "y": 6.114162885120612,
+        "width": 161.41390016718415,
+        "height": 128.39742058753285
+      },
+      {
+        "vis_index": 8,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Category"
+          ]
+        },
+        "x": 776.4986864103176,
+        "y": 6.114162885120612,
+        "width": 166.30523047528064,
+        "height": 122.28325770241223
+      },
+      {
+        "vis_index": 9,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Channel"
+          ]
+        },
+        "x": 948.9180797707189,
+        "y": 1.2228325770241224,
+        "width": 150.40840697396703,
+        "height": 127.17458801050871
+      },
+      {
+        "vis_index": 10,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Booking_Date"
+          ]
+        },
+        "x": 1035.7391927394317,
+        "y": 135.73441604967758,
+        "width": 236.0066873656556,
+        "height": 110.054931932171
+      }
+    ]
+  },
+  {
+    "page_index": 2,
+    "name": "3a8511cb9a21d94de039",
+    "displayName": "Operational Performance",
+    "visuals": [
+      {
+        "vis_index": 1,
+        "type": "clusteredColumnChart",
+        "title": "'Top 10 Delay % by Lab_ID'",
+        "projections": {
+          "Category": [
+            "Dim_Labs.Lab_ID"
+          ],
+          "Y": [
+            "Fact_Transactions.Delay %"
+          ]
+        },
+        "x": 14.673990924289468,
+        "y": 225.00119417243852,
+        "width": 383.9694291855744,
+        "height": 273.9144972534034
+      },
+      {
+        "vis_index": 2,
+        "type": "lineChart",
+        "title": "",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Booking_Date.Variation.Date Hierarchy.Month"
+          ],
+          "Y": [
+            "Fact_Transactions.Avg TAT",
+            "Fact_Transactions.Standard TAT Line"
+          ]
+        },
+        "x": 408.42608072605685,
+        "y": 225.00119417243852,
+        "width": 429.2142345354669,
+        "height": 273.9144972534034
+      },
+      {
+        "vis_index": 3,
+        "type": "clusteredColumnChart",
+        "title": "",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Test_Name"
+          ],
+          "Y": [
+            "Fact_Transactions.Rejection %"
+          ]
+        },
+        "x": 14.673990924289468,
+        "y": 512.1063864342011,
+        "width": 567.3943157391927,
+        "height": 207.8815380941008
+      },
+      {
+        "vis_index": 4,
+        "type": "image",
+        "title": "",
+        "projections": {},
+        "x": 0,
+        "y": 1.2228325770241224,
+        "width": 118.61475997133986,
+        "height": 88.0439455457368
+      },
+      {
+        "vis_index": 5,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Category"
+          ]
+        },
+        "x": 715.3570575591116,
+        "y": 1.2228325770241224,
+        "width": 225.00119417243852,
+        "height": 92.93527585383329
+      },
+      {
+        "vis_index": 6,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Test_Name"
+          ]
+        },
+        "x": 947.6952471936947,
+        "y": 0,
+        "width": 150.40840697396703,
+        "height": 94.15810843085742
+      },
+      {
+        "vis_index": 7,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Dim_Labs.Lab_ID"
+          ]
+        },
+        "x": 1110.331979937903,
+        "y": 0,
+        "width": 161.41390016718415,
+        "height": 94.15810843085742
+      },
+      {
+        "vis_index": 8,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Booking_Date"
+          ]
+        },
+        "x": 1023.5108669691904,
+        "y": 106.38643420109864,
+        "width": 247.0121805588727,
+        "height": 107.60926677812276
+      },
+      {
+        "vis_index": 9,
+        "type": "textbox",
+        "title": "",
+        "projections": {},
+        "x": 118.61475997133986,
+        "y": 0,
+        "width": 579.622641509434,
+        "height": 92.93527585383329
+      },
+      {
+        "vis_index": 10,
+        "type": "clusteredColumnChart",
+        "title": "",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Lab_ID"
+          ],
+          "Y": [
+            "Fact_Transactions.TAT Breach"
+          ]
+        },
+        "x": 842.5316455696203,
+        "y": 225.00119417243852,
+        "width": 427.9914019584428,
+        "height": 273.9144972534034
+      },
+      {
+        "vis_index": 11,
+        "type": "cardVisual",
+        "title": "",
+        "projections": {
+          "Data": [
+            "Fact_Transactions.Avg TAT",
+            "Fact_Transactions.Delay %",
+            "Fact_Transactions.On Time %",
+            "Fact_Transactions.Rejection Rate"
+          ]
+        },
+        "x": 13.451158347265345,
+        "y": 106.38643420109864,
+        "width": 775.2758538332936,
+        "height": 107.60926677812276
+      },
+      {
+        "vis_index": 12,
+        "type": "scatterChart",
+        "title": "",
+        "projections": {
+          "X": [
+            "Fact_Transactions.Delay %"
+          ],
+          "Category": [
+            "Dim_Phlebotomists.Phlebotomist_ID"
+          ],
+          "Y": [
+            "Fact_Transactions.Rejection %"
+          ],
+          "Tooltips": [
+            "Min(Dim_Phlebotomists.City)",
+            "CountNonNull(Dim_Phlebotomists.Experience_Years)"
+          ]
+        },
+        "x": 595.5194650107476,
+        "y": 512.3668497731072,
+        "width": 675.0035825173155,
+        "height": 207.8815380941008
+      },
+      {
+        "vis_index": 13,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Dim_Phlebotomists.Phlebotomist_ID"
+          ]
+        },
+        "x": 804.6238356818725,
+        "y": 106.38643420109864,
+        "width": 201.76737520898018,
+        "height": 107.60926677812276
+      }
+    ]
+  },
+  {
+    "page_index": 3,
+    "name": "2a388102aa110a07563e",
+    "displayName": "Financial Analysis",
+    "visuals": [
+      {
+        "vis_index": 1,
+        "type": "cardVisual",
+        "title": "",
+        "projections": {
+          "Data": [
+            "Fact_Transactions.Total Cost",
+            "Fact_Transactions.Total Revenue",
+            "Fact_Transactions.Profit Margin %",
+            "Fact_Transactions.Discount % of Revenue",
+            "Fact_Transactions.Total Discount",
+            "Fact_Transactions.Refund % of Revenue"
+          ]
+        },
+        "x": 8.559828039168856,
+        "y": 110.054931932171,
+        "width": 984.3802245044185,
+        "height": 114.9462622402675
+      },
+      {
+        "vis_index": 2,
+        "type": "clusteredColumnChart",
+        "title": "'Profit by Test_Name'",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Test_Name"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Revenue",
+            "Fact_Transactions.Total Profit"
+          ]
+        },
+        "x": 8.559828039168856,
+        "y": 231.11535705755912,
+        "width": 366.8497731072367,
+        "height": 478.1275376164318
+      },
+      {
+        "vis_index": 3,
+        "type": "clusteredColumnChart",
+        "title": "",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Test_Name"
+          ],
+          "Y": [
+            "Fact_Transactions.Profit Margin %"
+          ]
+        },
+        "x": 385.19226176259855,
+        "y": 231.11535705755912,
+        "width": 359.51277764509194,
+        "height": 478.1275376164318
+      },
+      {
+        "vis_index": 4,
+        "type": "clusteredColumnChart",
+        "title": "",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Test_Name"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Refund"
+          ]
+        },
+        "x": 753.2648674468594,
+        "y": 231.11535705755912,
+        "width": 518.4810126582279,
+        "height": 267.8003343682828
+      },
+      {
+        "vis_index": 5,
+        "type": "image",
+        "title": "",
+        "projections": {},
+        "x": 0,
+        "y": 1.2228325770241224,
+        "width": 118.61475997133986,
+        "height": 96.60377358490567
+      },
+      {
+        "vis_index": 6,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Category"
+          ]
+        },
+        "x": 717.8027227131598,
+        "y": 2.445665154048245,
+        "width": 220.109863864342,
+        "height": 97.82660616192979
+      },
+      {
+        "vis_index": 7,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Test_Name"
+          ]
+        },
+        "x": 948.9180797707189,
+        "y": 0,
+        "width": 150.40840697396703,
+        "height": 100.27227131597803
+      },
+      {
+        "vis_index": 8,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Dim_Labs.Lab_ID"
+          ]
+        },
+        "x": 1110.331979937903,
+        "y": 0,
+        "width": 161.41390016718415,
+        "height": 101.49510389300215
+      },
+      {
+        "vis_index": 9,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Booking_Date"
+          ]
+        },
+        "x": 996.6085502746597,
+        "y": 110.054931932171,
+        "width": 277.58299498447576,
+        "height": 114.9462622402675
+      },
+      {
+        "vis_index": 10,
+        "type": "textbox",
+        "title": "",
+        "projections": {},
+        "x": 118.61475997133986,
+        "y": 6.114162885120612,
+        "width": 588.1824695486029,
+        "height": 88.0439455457368
+      },
+      {
+        "vis_index": 11,
+        "type": "lineChart",
+        "title": "'Profit by Month'",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Booking_Date.Variation.Date Hierarchy.Month"
+          ],
+          "Y": [
+            "Sum(Fact_Transactions.Profit)"
+          ],
+          "Tooltips": [
+            "Fact_Transactions.Total Cost",
+            "Fact_Transactions.Total Discount",
+            "Sum(Fact_Transactions.Revenue)"
+          ]
+        },
+        "x": 753.2648674468594,
+        "y": 507.47551946501073,
+        "width": 518.4810126582279,
+        "height": 212.77286840219728
+      }
+    ]
+  },
+  {
+    "page_index": 4,
+    "name": "6db91d0f070e15d09cc7",
+    "displayName": "Customer ",
+    "visuals": [
+      {
+        "vis_index": 1,
+        "type": "pivotTable",
+        "title": "",
+        "projections": {
+          "Rows": [
+            "Fact_Transactions.Customer_ID"
+          ],
+          "Values": [
+            "Fact_Transactions.Total Revenue",
+            "Fact_Transactions.Total Tests"
+          ],
+          "Columns": [
+            "Fact_Transactions.Channel"
+          ]
+        },
+        "x": 430.43706711249104,
+        "y": 490.35586338667304,
+        "width": 844.9773107236686,
+        "height": 225.00119417243852
+      },
+      {
+        "vis_index": 2,
+        "type": "clusteredColumnChart",
+        "title": "'Revenue by Age Group'",
+        "projections": {
+          "Category": [
+            "Dim_Customers.Age Group"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Revenue"
+          ],
+          "Tooltips": [
+            "Fact_Transactions.Total Cost",
+            "Fact_Transactions.Total Discount",
+            "Fact_Transactions.Total Profit"
+          ]
+        },
+        "x": 430.43706711249104,
+        "y": 240.8980176737521,
+        "width": 421.8772390733222,
+        "height": 245.78934798184858
+      },
+      {
+        "vis_index": 3,
+        "type": "image",
+        "title": "",
+        "projections": {},
+        "x": 0,
+        "y": 4.89133030809649,
+        "width": 118.61475997133986,
+        "height": 96.60377358490567
+      },
+      {
+        "vis_index": 4,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Category"
+          ]
+        },
+        "x": 722.6940530212563,
+        "y": 4.89133030809649,
+        "width": 220.109863864342,
+        "height": 112.50059708621926
+      },
+      {
+        "vis_index": 5,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Test_Name"
+          ]
+        },
+        "x": 948.9180797707189,
+        "y": 6.114162885120612,
+        "width": 150.40840697396703,
+        "height": 111.27776450919514
+      },
+      {
+        "vis_index": 6,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Dim_Labs.Lab_ID"
+          ]
+        },
+        "x": 1110.331979937903,
+        "y": 4.89133030809649,
+        "width": 161.41390016718415,
+        "height": 112.50059708621926
+      },
+      {
+        "vis_index": 7,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Booking_Date"
+          ]
+        },
+        "x": 1023.5108669691904,
+        "y": 127.17458801050871,
+        "width": 248.23501313589682,
+        "height": 107.60926677812276
+      },
+      {
+        "vis_index": 8,
+        "type": "textbox",
+        "title": "",
+        "projections": {},
+        "x": 118.61475997133986,
+        "y": 11.0054931932171,
+        "width": 594.2966324337234,
+        "height": 86.82111296871268
+      },
+      {
+        "vis_index": 9,
+        "type": "cardVisual",
+        "title": "",
+        "projections": {
+          "Data": [
+            "Fact_Transactions.Total Customers",
+            "Fact_Transactions.Unique Customers",
+            "Fact_Transactions.Revenue per Customer",
+            "Fact_Transactions.Avg Profit/Customer",
+            "Fact_Transactions.Avg Revenue/Customer",
+            "Fact_Transactions.Avg Tests/Customer"
+          ]
+        },
+        "x": 6.114162885120612,
+        "y": 123.50609027943635,
+        "width": 1013.7282063529974,
+        "height": 111.27776450919514
+      },
+      {
+        "vis_index": 10,
+        "type": "clusteredColumnChart",
+        "title": "'Customers by Gender'",
+        "projections": {
+          "Category": [
+            "Dim_Customers.Gender"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Revenue"
+          ],
+          "Series": [
+            "Fact_Transactions.Test_Name"
+          ]
+        },
+        "x": 0,
+        "y": 240.8980176737521,
+        "width": 415.7630761882016,
+        "height": 468.34487700023885
+      },
+      {
+        "vis_index": 11,
+        "type": "clusteredColumnChart",
+        "title": "'Test_Name by State and City'",
+        "projections": {
+          "Category": [
+            "Dim_Labs.State",
+            "Dim_Labs.City"
+          ],
+          "Y": [
+            "CountNonNull(Fact_Transactions.Test_Name)"
+          ]
+        },
+        "x": 862.0969668020062,
+        "y": 244.56651540482446,
+        "width": 409.648913303081,
+        "height": 242.12085025077621
+      }
+    ]
+  },
+  {
+    "page_index": 5,
+    "name": "8cd0ad931e85db96b52e",
+    "displayName": "Feedback & Quality",
+    "visuals": [
+      {
+        "vis_index": 1,
+        "type": "lineChart",
+        "title": "",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Booking_Date.Variation.Date Hierarchy.Month"
+          ],
+          "Y": [
+            "Fact_Transactions.Avg Rating"
+          ]
+        },
+        "x": 18.342488655361834,
+        "y": 221.33269644136615,
+        "width": 607.7477907809888,
+        "height": 245.78934798184858
+      },
+      {
+        "vis_index": 2,
+        "type": "clusteredColumnChart",
+        "title": "'Refund by Month'",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Booking_Date.Variation.Date Hierarchy.Month"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Refund"
+          ]
+        },
+        "x": 18.342488655361834,
+        "y": 478.1275376164318,
+        "width": 607.7477907809888,
+        "height": 234.7838547886315
+      },
+      {
+        "vis_index": 3,
+        "type": "tableEx",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Lab_ID",
+            "Fact_Transactions.Avg Rating",
+            "Fact_Feedback.Complaint_Type",
+            "Sum(Fact_Feedback.Refund_Amount)"
+          ]
+        },
+        "x": 639.541437783616,
+        "y": 478.1275376164318,
+        "width": 632.2044423214712,
+        "height": 234.7838547886315
+      },
+      {
+        "vis_index": 4,
+        "type": "image",
+        "title": "",
+        "projections": {},
+        "x": 0,
+        "y": 0,
+        "width": 118.61475997133986,
+        "height": 88.0439455457368
+      },
+      {
+        "vis_index": 5,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Category"
+          ]
+        },
+        "x": 721.4712204442321,
+        "y": 4.89133030809649,
+        "width": 226.22402674946264,
+        "height": 99.04943873895391
+      },
+      {
+        "vis_index": 6,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Test_Name"
+          ]
+        },
+        "x": 957.4779078098878,
+        "y": 0,
+        "width": 150.40840697396703,
+        "height": 103.9407690470504
+      },
+      {
+        "vis_index": 7,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Dim_Labs.Lab_ID"
+          ]
+        },
+        "x": 1118.891807977072,
+        "y": 0,
+        "width": 152.8540721280153,
+        "height": 103.9407690470504
+      },
+      {
+        "vis_index": 8,
+        "type": "textbox",
+        "title": "",
+        "projections": {},
+        "x": 103.9407690470504,
+        "y": 0,
+        "width": 580.8454740864581,
+        "height": 89.26677812276093
+      },
+      {
+        "vis_index": 9,
+        "type": "cardVisual",
+        "title": "",
+        "projections": {
+          "Data": [
+            "Fact_Feedback.Total Reviews",
+            "Fact_Transactions.Avg Rating",
+            "Fact_Feedback.Positive %",
+            "Fact_Feedback.Negative %"
+          ]
+        },
+        "x": 18.342488655361834,
+        "y": 100.27227131597803,
+        "width": 607.7477907809888,
+        "height": 107.60926677812276
+      },
+      {
+        "vis_index": 10,
+        "type": "clusteredColumnChart",
+        "title": "",
+        "projections": {
+          "Y": [
+            "Fact_Transactions.Avg Rating"
+          ],
+          "Category": [
+            "Fact_Transactions.Lab_ID"
+          ]
+        },
+        "x": 640.7642703606401,
+        "y": 202.9902077860043,
+        "width": 632.2044423214712,
+        "height": 270.24599952233103
+      },
+      {
+        "vis_index": 11,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Feedback.Complaint_Type"
+          ]
+        },
+        "x": 721.4712204442321,
+        "y": 108.83209935514688,
+        "width": 551.4974922378792,
+        "height": 90.48961069978505
+      }
+    ]
+  },
+  {
+    "page_index": 6,
+    "name": "431dc1fe0012e8212180",
+    "displayName": "Inventory & Channel",
+    "visuals": [
+      {
+        "vis_index": 1,
+        "type": "image",
+        "title": "",
+        "projections": {},
+        "x": 0,
+        "y": 0,
+        "width": 118.61475997133986,
+        "height": 96.60377358490567
+      },
+      {
+        "vis_index": 2,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Category"
+          ]
+        },
+        "x": 717.8027227131598,
+        "y": 0,
+        "width": 221.33269644136615,
+        "height": 96.60377358490567
+      },
+      {
+        "vis_index": 3,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Test_Name"
+          ]
+        },
+        "x": 950.1409123477431,
+        "y": 0,
+        "width": 150.40840697396703,
+        "height": 96.60377358490567
+      },
+      {
+        "vis_index": 4,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Dim_Labs.Lab_ID"
+          ]
+        },
+        "x": 1110.331979937903,
+        "y": 0,
+        "width": 161.41390016718415,
+        "height": 96.60377358490567
+      },
+      {
+        "vis_index": 5,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Booking_Date"
+          ]
+        },
+        "x": 1035.7391927394317,
+        "y": 100.27227131597803,
+        "width": 234.7838547886315,
+        "height": 112.50059708621926
+      },
+      {
+        "vis_index": 6,
+        "type": "textbox",
+        "title": "",
+        "projections": {},
+        "x": 106.38643420109864,
+        "y": 0,
+        "width": 611.4162885120612,
+        "height": 100.27227131597803
+      },
+      {
+        "vis_index": 7,
+        "type": "cardVisual",
+        "title": "",
+        "projections": {
+          "Data": [
+            "Sum(Fact_Inventory.Stock_Level)",
+            "Fact_Inventory.Total Consumption",
+            "Fact_Inventory.Days Remaining",
+            "Fact_Transactions.B2B Revenue",
+            "Fact_Transactions.App Revenue",
+            "Fact_Transactions.Walkin Revenue"
+          ]
+        },
+        "x": 9.78266061619298,
+        "y": 100.27227131597803,
+        "width": 728.8082159063769,
+        "height": 112.50059708621926
+      },
+      {
+        "vis_index": 8,
+        "type": "clusteredColumnChart",
+        "title": "",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Booking_Date.Variation.Date Hierarchy.Month"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Tests"
+          ]
+        },
+        "x": 738.5908765225698,
+        "y": 223.7783615954144,
+        "width": 533.1550035825173,
+        "height": 237.22951994267973
+      },
+      {
+        "vis_index": 9,
+        "type": "clusteredColumnChart",
+        "title": "",
+        "projections": {
+          "Category": [
+            "Fact_Transactions.Booking_Date.Variation.Date Hierarchy.Month"
+          ],
+          "Y": [
+            "Fact_Transactions.Total Tests"
+          ],
+          "Series": [
+            "Fact_Transactions.Channel"
+          ]
+        },
+        "x": 440.219727728684,
+        "y": 469.567709577263,
+        "width": 830.3033197993791,
+        "height": 245.78934798184858
+      },
+      {
+        "vis_index": 10,
+        "type": "clusteredColumnChart",
+        "title": "",
+        "projections": {
+          "Category": [
+            "Fact_Inventory.Reagent_Name"
+          ],
+          "Y": [
+            "Sum(Fact_Inventory.Daily_Consumption)"
+          ]
+        },
+        "x": 440.219727728684,
+        "y": 223.7783615954144,
+        "width": 293.47981848578934,
+        "height": 237.22951994267973
+      },
+      {
+        "vis_index": 11,
+        "type": "scatterChart",
+        "title": "' Daily_Consumption and Stock_Level by Lab_ID'",
+        "projections": {
+          "X": [
+            "Sum(Fact_Inventory.Daily_Consumption)"
+          ],
+          "Y": [
+            "Sum(Fact_Inventory.Stock_Level)"
+          ],
+          "Category": [
+            "Dim_Labs.Lab_ID"
+          ],
+          "Tooltips": [
+            "Fact_Inventory.Days Remaining"
+          ]
+        },
+        "x": 9.78266061619298,
+        "y": 223.7783615954144,
+        "width": 424.32290422737043,
+        "height": 491.57869596369716
+      },
+      {
+        "vis_index": 12,
+        "type": "slicer",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Inventory.Days_Band"
+          ]
+        },
+        "x": 747.1507045617387,
+        "y": 100.27227131597803,
+        "width": 278.8058275614999,
+        "height": 112.50059708621926
+      }
+    ]
+  },
+  {
+    "page_index": 7,
+    "name": "588b32c07492e3a91011",
+    "displayName": "Tooltip Page 1 ",
+    "visuals": [
+      {
+        "vis_index": 1,
+        "type": "card",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Total Revenue"
+          ]
+        },
+        "x": 22,
+        "y": 10,
+        "width": 138,
+        "height": 87
+      },
+      {
+        "vis_index": 2,
+        "type": "card",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Profit Margin %"
+          ]
+        },
+        "x": 171,
+        "y": 10,
+        "width": 133,
+        "height": 87
+      },
+      {
+        "vis_index": 3,
+        "type": "card",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Total Tests"
+          ]
+        },
+        "x": 98,
+        "y": 120,
+        "width": 125,
+        "height": 93
+      }
+    ]
+  },
+  {
+    "page_index": 8,
+    "name": "bebce359a7da0b677e5d",
+    "displayName": "Tooltip Page 2 ",
+    "visuals": [
+      {
+        "vis_index": 1,
+        "type": "card",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Total Tests"
+          ]
+        },
+        "x": 29,
+        "y": 15,
+        "width": 109,
+        "height": 92
+      },
+      {
+        "vis_index": 2,
+        "type": "card",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Profit Margin"
+          ]
+        },
+        "x": 192,
+        "y": 15,
+        "width": 103,
+        "height": 97
+      },
+      {
+        "vis_index": 3,
+        "type": "card",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Total Refund"
+          ]
+        },
+        "x": 192,
+        "y": 127,
+        "width": 105,
+        "height": 98
+      },
+      {
+        "vis_index": 4,
+        "type": "card",
+        "title": "",
+        "projections": {
+          "Values": [
+            "Fact_Transactions.Total Cost"
+          ]
+        },
+        "x": 29,
+        "y": 127,
+        "width": 109,
+        "height": 98
+      }
+    ]
+  }
+]

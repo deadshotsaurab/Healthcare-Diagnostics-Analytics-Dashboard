@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Diagnostics - Enterprise Data Analytics</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  <!-- Header / Navigation Bar -->
+  <header class="app-header">
+    <div class="brand-container">
+      <div class="brand-logo">
+        <i class="fa-solid fa-microscope"></i>
+      </div>
+      <div>
+        <h1 class="brand-title">Apex Diagnostics</h1>
+        <p class="brand-subtitle">Healthcare Intelligence & VertiPaq Analytics Platform</p>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs (Replicating all Power BI Pages) -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="overview"><i class="fa-solid fa-chart-pie"></i> Overview</button>
+      <button class="nav-tab" data-tab="operations"><i class="fa-solid fa-gears"></i> Operations</button>
+      <button class="nav-tab" data-tab="financials"><i class="fa-solid fa-wallet"></i> Financials</button>
+      <button class="nav-tab" data-tab="customers"><i class="fa-solid fa-users"></i> Customer</button>
+      <button class="nav-tab" data-tab="quality"><i class="fa-solid fa-star-half-stroke"></i> Feedback & Quality</button>
+      <button class="nav-tab" data-tab="inventory"><i class="fa-solid fa-boxes-stacked"></i> Inventory & Channel</button>
+      <button class="nav-tab btn-highlight" data-tab="explorer"><i class="fa-solid fa-database"></i> Data Explorer</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="btn-ai-insights" class="btn-ai"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Insights</button>
+      <button id="btn-export-csv" class="btn-secondary"><i class="fa-solid fa-download"></i> Export Data</button>
+    </div>
+  </header>
+
+  <!-- Global Dynamic Slicers / Filters Bar -->
+  <section class="filter-bar">
+    <div class="filter-group">
+      <label><i class="fa-solid fa-filter"></i> Category</label>
+      <select id="slicer-category">
+        <option value="ALL">All Categories</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label><i class="fa-solid fa-tower-cell"></i> Channel</label>
+      <select id="slicer-channel">
+        <option value="ALL">All Channels</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label><i class="fa-solid fa-flask-vial"></i> Lab Location</label>
+      <select id="slicer-lab">
+        <option value="ALL">All Labs</option>
+      </select>
+    </div>
+
+    <div class="filter-group" id="group-days-band" style="display: none;">
+      <label><i class="fa-solid fa-triangle-exclamation"></i> Days Band</label>
+      <select id="slicer-days-band">
+        <option value="ALL">All Days Bands</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label><i class="fa-solid fa-vial"></i> Test Name</label>
+      <select id="slicer-test">
+        <option value="ALL">All Tests</option>
+      </select>
+    </div>
+
+    <button id="btn-reset-filters" class="btn-reset" title="Reset Filters">
+      <i class="fa-solid fa-rotate-left"></i> Reset
+    </button>
+
+    <div class="filter-summary" id="filter-status-text">
+      Showing 5,000 / 5,000 Transactions
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+    
+    <!-- PAGE 1: OVERVIEW -->
+    <div id="page-overview" class="dashboard-page active">
+      <div class="kpi-grid">
+        <div class="kpi-card accent-cyan">
+          <div class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Revenue</span>
+            <h2 class="kpi-value" id="kpi-total-revenue">₹0</h2>
+            <span class="kpi-subtext" id="kpi-sub-revenue">5,000 Transactions</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Profit</span>
+            <h2 class="kpi-value" id="kpi-total-profit">₹0</h2>
+            <span class="kpi-subtext" id="kpi-profit-margin">0% Margin</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-purple">
+          <div class="kpi-icon"><i class="fa-solid fa-flask"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Tests Completed</span>
+            <h2 class="kpi-value" id="kpi-total-tests">0</h2>
+            <span class="kpi-subtext" id="kpi-unique-tests">Across 10 Categories</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-amber">
+          <div class="kpi-icon"><i class="fa-solid fa-hospital-user"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Customers</span>
+            <h2 class="kpi-value" id="kpi-total-customers">0</h2>
+            <span class="kpi-subtext" id="kpi-revenue-per-cust">₹0 / Cust</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-magenta">
+          <div class="kpi-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Average Rating</span>
+            <h2 class="kpi-value" id="kpi-avg-rating">0.0</h2>
+            <span class="kpi-subtext">Out of 5.0 Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid grid-2-1">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-chart-area"></i> Revenue Trend by Month</h3>
+            <span class="chart-badge">Line Chart (by Channel)</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-revenue-month"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-city"></i> Revenue by State & City</h3>
+            <span class="chart-badge">Column Chart</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-revenue-cities"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid grid-1-1">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-chart-column"></i> Revenue & Profit by Test Name</h3>
+            <span class="chart-badge">Clustered Bar Chart</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-revenue-profit-test"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: OPERATIONAL PERFORMANCE -->
+    <div id="page-operations" class="dashboard-page">
+      <div class="kpi-grid">
+        <div class="kpi-card accent-cyan">
+          <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Average TAT (Hours)</span>
+            <h2 class="kpi-value" id="kpi-avg-tat">0.0 hrs</h2>
+            <span class="kpi-subtext">Target Benchmark Line</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-magenta">
+          <div class="kpi-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Delay %</span>
+            <h2 class="kpi-value" id="kpi-delay-pct">0%</h2>
+            <span class="kpi-subtext" id="kpi-tat-breaches">0 Breaches</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">On-Time %</span>
+            <h2 class="kpi-value" id="kpi-ontime-pct">0%</h2>
+            <span class="kpi-subtext">SLA Adherence</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-amber">
+          <div class="kpi-icon"><i class="fa-solid fa-ban"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Rejection Rate %</span>
+            <h2 class="kpi-value" id="kpi-rejection-pct">0%</h2>
+            <span class="kpi-subtext">Sample Redraws</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid grid-1-1">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-triangle-exclamation"></i> Top 10 Delay % by Lab Location</h3>
+            <span class="chart-badge">Clustered Bar</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-delay-by-lab"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-business-time"></i> Monthly TAT vs Standard TAT Benchmark</h3>
+            <span class="chart-badge">Dual Line</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-tat-benchmark"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid grid-2-1">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-user-doctor"></i> Phlebotomist Performance Matrix</h3>
+            <span class="chart-badge">Scatter Plot (Delay % vs Rejection %)</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-phleb-scatter"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-vial-circle-check"></i> Rejection % by Test Name</h3>
+            <span class="chart-badge">Horizontal Bar</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-rejection-test"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: FINANCIAL ANALYSIS -->
+    <div id="page-financials" class="dashboard-page">
+      <div class="kpi-grid kpi-6">
+        <div class="kpi-card accent-cyan">
+          <div class="kpi-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Revenue</span>
+            <h2 class="kpi-value" id="kpi-fin-revenue">₹0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-magenta">
+          <div class="kpi-icon"><i class="fa-solid fa-coins"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Cost</span>
+            <h2 class="kpi-value" id="kpi-fin-cost">₹0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-icon"><i class="fa-solid fa-percent"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Profit Margin %</span>
+            <h2 class="kpi-value" id="kpi-fin-margin">0%</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-amber">
+          <div class="kpi-icon"><i class="fa-solid fa-tags"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Discount</span>
+            <h2 class="kpi-value" id="kpi-fin-discount">₹0</h2>
+            <span class="kpi-subtext" id="kpi-discount-pct">0% of Revenue</span>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-purple">
+          <div class="kpi-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Refund</span>
+            <h2 class="kpi-value" id="kpi-fin-refund">₹0</h2>
+            <span class="kpi-subtext" id="kpi-refund-pct">0% of Revenue</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid grid-1-1">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-arrow-trend-up"></i> Profit Trend by Month</h3>
+            <span class="chart-badge">Line Chart</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-profit-month"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-scale-balanced"></i> Profit Margin % by Test Name</h3>
+            <span class="chart-badge">Bar Chart</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-margin-test"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid grid-1-1">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-hand-holding-dollar"></i> Profit by Test Name</h3>
+            <span class="chart-badge">Clustered Column</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-profit-test"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-file-invoice-dollar"></i> Total Refund by Test Name</h3>
+            <span class="chart-badge">Column Chart</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-refund-test"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: CUSTOMER ANALYTICS -->
+    <div id="page-customers" class="dashboard-page">
+      <div class="kpi-grid kpi-6">
+        <div class="kpi-card accent-cyan">
+          <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Customers</span>
+            <h2 class="kpi-value" id="kpi-cust-total">0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-icon"><i class="fa-solid fa-user-check"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Unique Active Customers</span>
+            <h2 class="kpi-value" id="kpi-cust-unique">0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-amber">
+          <div class="kpi-icon"><i class="fa-solid fa-wallet"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Revenue / Customer</span>
+            <h2 class="kpi-value" id="kpi-cust-rev">₹0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-purple">
+          <div class="kpi-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Avg Profit / Customer</span>
+            <h2 class="kpi-value" id="kpi-cust-profit">₹0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-magenta">
+          <div class="kpi-icon"><i class="fa-solid fa-vials"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Avg Tests / Customer</span>
+            <h2 class="kpi-value" id="kpi-cust-tests">0.0</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid grid-1-1">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-people-group"></i> Revenue by Age Group</h3>
+            <span class="chart-badge">Donut / Bar Chart</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-cust-age"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-venus-mars"></i> Customers & Revenue by Gender</h3>
+            <span class="chart-badge">Clustered Column</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-cust-gender"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3><i class="fa-solid fa-table-cells"></i> Customer Matrix Pivot (Top Customers by Channel)</h3>
+          <span class="chart-badge">Pivot Matrix</span>
+        </div>
+        <div class="table-container">
+          <table class="data-table" id="table-customer-pivot">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Age Group</th>
+                <th>Preferred Channel</th>
+                <th>Total Revenue</th>
+                <th>Total Tests</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 5: FEEDBACK & QUALITY -->
+    <div id="page-quality" class="dashboard-page">
+      <div class="kpi-grid">
+        <div class="kpi-card accent-cyan">
+          <div class="kpi-icon"><i class="fa-solid fa-comments"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Feedback Reviews</span>
+            <h2 class="kpi-value" id="kpi-fb-reviews">0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Average Satisfaction Rating</span>
+            <h2 class="kpi-value" id="kpi-fb-rating">0.0 / 5.0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-amber">
+          <div class="kpi-icon"><i class="fa-solid fa-thumbs-up"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Positive Sentiment %</span>
+            <h2 class="kpi-value" id="kpi-fb-pos">0%</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-magenta">
+          <div class="kpi-icon"><i class="fa-solid fa-thumbs-down"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Negative Sentiment %</span>
+            <h2 class="kpi-value" id="kpi-fb-neg">0%</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid grid-1-1">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-line-chart"></i> Monthly Average Rating Trend</h3>
+            <span class="chart-badge">Line Chart</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-rating-month"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-money-bill-transfer"></i> Refund Amount by Month</h3>
+            <span class="chart-badge">Bar Chart</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-refund-month"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3><i class="fa-solid fa-list-check"></i> Lab Ratings & Complaint Type Log</h3>
+          <span class="chart-badge">Table Visual</span>
+        </div>
+        <div class="table-container">
+          <table class="data-table" id="table-feedback">
+            <thead>
+              <tr>
+                <th>Lab ID</th>
+                <th>Lab Name</th>
+                <th>Avg Rating</th>
+                <th>Top Complaint Type</th>
+                <th>Total Refunded (₹)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 6: INVENTORY & CHANNEL -->
+    <div id="page-inventory" class="dashboard-page">
+      <div class="kpi-grid kpi-6">
+        <div class="kpi-card accent-cyan">
+          <div class="kpi-icon"><i class="fa-solid fa-boxes-packing"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Stock Level</span>
+            <h2 class="kpi-value" id="kpi-inv-stock">0 units</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-amber">
+          <div class="kpi-icon"><i class="fa-solid fa-fire-burner"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Daily Consumption</span>
+            <h2 class="kpi-value" id="kpi-inv-consumption">0 units</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-magenta">
+          <div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Avg Days Remaining</span>
+            <h2 class="kpi-value" id="kpi-inv-days">0.0 days</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-icon"><i class="fa-solid fa-building"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">B2B Revenue</span>
+            <h2 class="kpi-value" id="kpi-b2b-rev">₹0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-purple">
+          <div class="kpi-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">App Revenue</span>
+            <h2 class="kpi-value" id="kpi-app-rev">₹0</h2>
+          </div>
+        </div>
+
+        <div class="kpi-card accent-cyan">
+          <div class="kpi-icon"><i class="fa-solid fa-person-walking"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Walk-in Revenue</span>
+            <h2 class="kpi-value" id="kpi-walkin-rev">₹0</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid grid-1-1">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-vials"></i> Monthly Test Volume by Channel</h3>
+            <span class="chart-badge">Stacked Bar</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-channel-tests"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-prescription-bottle-medical"></i> Reagent Daily Consumption</h3>
+            <span class="chart-badge">Bar Chart</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-reagent-consumption"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3><i class="fa-solid fa-circle-nodes"></i> Inventory Days Remaining vs Stock Level by Lab</h3>
+          <span class="chart-badge">Scatter Plot</span>
+        </div>
+        <div class="chart-body">
+          <canvas id="chart-inventory-scatter"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 7: DATA EXPLORER -->
+    <div id="page-explorer" class="dashboard-page">
+      <div class="explorer-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="explorer-search" placeholder="Search transactions, customer names, test names, labs...">
+        </div>
+
+        <div class="table-switcher">
+          <button class="tbl-btn active" data-table="Fact_Transactions">Fact Transactions</button>
+          <button class="tbl-btn" data-table="Dim_Customers">Dim Customers</button>
+          <button class="tbl-btn" data-table="Dim_Labs">Dim Labs</button>
+          <button class="tbl-btn" data-table="Dim_Phlebotomists">Dim Phlebotomists</button>
+          <button class="tbl-btn" data-table="Fact_Feedback">Fact Feedback</button>
+          <button class="tbl-btn" data-table="Fact_Inventory">Fact Inventory</button>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="table-container">
+          <table class="data-table" id="table-raw-explorer">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <button id="btn-prev-page" class="btn-secondary"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+          <span id="page-indicator">Page 1 of 50</span>
+          <button id="btn-next-page" class="btn-secondary">Next <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- AI INSIGHTS MODAL -->
+  <div id="modal-ai-insights" class="modal-overlay">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> AI Executive Data Story & Anomalies</h2>
+        <button id="btn-close-modal" class="btn-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="ai-insights-content">
+        <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Generating VertiPaq Analytics Summary...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

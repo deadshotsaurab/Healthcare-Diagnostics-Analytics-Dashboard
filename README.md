@@ -38,8 +38,22 @@ Retail-Sales-Analytics-Dashboard/
 ├── Report/
 │
 ├── app.js
+├── app.py (Streamlit Web Application)
 ├── index.html
 ├── styles.css
 ├── generate_data.py
 ├── verify_project.py
 └── README.md
+```
+
+## 🏃 How to Run the Python App (`app.py`)
+
+Run either of the following commands in your terminal:
+
+```bash
+# Option 1: Direct Streamlit runner
+streamlit run app.py
+
+# Option 2: Python entrypoint
+python app.py
+```

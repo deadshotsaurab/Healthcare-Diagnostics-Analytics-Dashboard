@@ -4,7 +4,7 @@ import urllib.request
 
 base_dir = r"c:\Users\saura\OneDrive\Desktop\New folder (2)"
 
-files_to_check = ["index.html", "styles.css", "app.js", "data/data.json"]
+files_to_check = ["index.html", "styles.css", "app.js", "app.py", "data/data.json"]
 for f in files_to_check:
     path = os.path.join(base_dir, f)
     if os.path.exists(path):

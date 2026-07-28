@@ -286,12 +286,41 @@ function createOrUpdateChart(canvasId, type, data, options = {}) {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { labels: { color: '#94a3b8', font: { family: 'Outfit' } } },
-        tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)', titleColor: '#fff', bodyColor: '#cbd5e1' }
+        legend: {
+          display: true,
+          labels: { color: '#94a3b8', font: { family: 'Outfit', size: 12 }, usePointStyle: true, boxWidth: 8 }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(15, 23, 42, 0.95)',
+          titleColor: '#fff',
+          bodyColor: '#cbd5e1',
+          borderColor: 'rgba(255, 255, 255, 0.12)',
+          borderWidth: 1,
+          padding: 10,
+          callbacks: {
+            label: function(context) {
+              let label = context.dataset.label || '';
+              if (label) label += ': ';
+              const val = context.parsed.y !== undefined ? context.parsed.y : context.parsed;
+              if (val !== null && val !== undefined) {
+                if (typeof val === 'number') {
+                  if (label.includes('₹') || label.includes('Revenue') || label.includes('Profit') || label.includes('Cost') || label.includes('Refund') || label.includes('Discount')) {
+                    label += '₹' + Math.round(val).toLocaleString('en-IN');
+                  } else {
+                    label += val.toLocaleString('en-IN');
+                  }
+                } else {
+                  label += val;
+                }
+              }
+              return label;
+            }
+          }
+        }
       },
       scales: (type === 'doughnut' || type === 'pie') ? {} : {
-        x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
-        y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } }
+        x: { ticks: { color: '#94a3b8', font: { family: 'Outfit', size: 11 } }, grid: { color: 'rgba(255, 255, 255, 0.04)' } },
+        y: { ticks: { color: '#94a3b8', font: { family: 'Outfit', size: 11 } }, grid: { color: 'rgba(255, 255, 255, 0.04)' } }
       },
       ...options
     }
@@ -315,13 +344,18 @@ function renderOverviewCharts() {
       label: chan,
       data,
       borderColor: channelColors[chan],
-      backgroundColor: channelColors[chan] + "22",
-      tension: 0.3,
+      borderWidth: 2.5,
+      backgroundColor: channelColors[chan] + "15",
+      tension: 0.35,
+      pointRadius: 3,
+      pointHoverRadius: 6,
       fill: true
     };
   });
 
-  createOrUpdateChart("chart-revenue-month", "line", { labels: months, datasets });
+  createOrUpdateChart("chart-revenue-month", "line", { labels: months, datasets }, {
+    plugins: { legend: { display: false } }
+  });
 
   // 2. Revenue by State & City
   const cityRev = {};
@@ -337,8 +371,11 @@ function renderOverviewCharts() {
     datasets: [{
       label: "Revenue (₹)",
       data: sortedCities.map(c => cityRev[c]),
-      backgroundColor: "#3b82f6"
+      backgroundColor: "#3b82f6",
+      borderRadius: 4
     }]
+  }, {
+    plugins: { legend: { display: true, position: 'top', align: 'end' } }
   });
 
   // 3. Revenue & Profit by Test Name
@@ -353,9 +390,11 @@ function renderOverviewCharts() {
   createOrUpdateChart("chart-revenue-profit-test", "bar", {
     labels: testNames,
     datasets: [
-      { label: "Total Revenue (₹)", data: testNames.map(tn => testMetrics[tn].rev), backgroundColor: "#06b6d4" },
-      { label: "Total Profit (₹)", data: testNames.map(tn => testMetrics[tn].profit), backgroundColor: "#10b981" }
+      { label: "Total Revenue (₹)", data: testNames.map(tn => testMetrics[tn].rev), backgroundColor: "#06b6d4", borderRadius: 4 },
+      { label: "Total Profit (₹)", data: testNames.map(tn => testMetrics[tn].profit), backgroundColor: "#10b981", borderRadius: 4 }
     ]
+  }, {
+    plugins: { legend: { display: true, position: 'top', align: 'center' } }
   });
 }
 

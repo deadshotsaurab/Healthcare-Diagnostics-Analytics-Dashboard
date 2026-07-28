@@ -1,0 +1,15 @@
+# Byte-compiled / python files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary scratch & inspection files
+scratch_*.py
+scratch_*.json
+
+# OS & Environment files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
